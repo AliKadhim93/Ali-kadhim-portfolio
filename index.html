@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Kadhim Jawad — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #10192F;
+    --navy-2: #182644;
+    --gold: #C9974D;
+    --gold-soft: #E4C892;
+    --paper: #FAF6EE;
+    --paper-2: #F1EADB;
+    --ink: #1E2430;
+    --ink-soft: #5B6472;
+    --slate: #3A5A78;
+    --rule: #E1D8C4;
+  }
+  *{ box-sizing: border-box; }
+  html,body{
+    margin:0; padding:0; min-height:100%;
+    background: radial-gradient(circle at 50% 15%, #1c2947 0%, #0b1120 72%);
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    overflow-x:hidden;
+  }
+  .stage{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding: 30px 16px 22px;
+    gap: 20px;
+  }
+  .stage-label{
+    font-family:'JetBrains Mono', monospace;
+    color: var(--gold-soft);
+    letter-spacing: 3px;
+    font-size: 11px;
+    text-transform: uppercase;
+    opacity:.7;
+  }
+  .bg-grid{
+    position:fixed; inset:0; pointer-events:none; opacity:.05; z-index:0;
+    background-image:
+      linear-gradient(rgba(228,200,146,.6) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(228,200,146,.6) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  /* =========================================================
+     SHARED PAGE-CONTENT STYLES (used by both desktop + mobile)
+     ========================================================= */
+  .page-pad{
+    position:absolute; inset:0;
+    padding: 26px 26px 40px;
+    overflow-y:auto;
+  }
+  .page-pad::-webkit-scrollbar{ width:5px; }
+  .page-pad::-webkit-scrollbar-thumb{ background: var(--rule); border-radius:4px; }
+  .page-pad.center-pad{ display:flex; flex-direction:column; justify-content:center; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin: 0 0 10px;
+  }
+  h2.pg-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 23px;
+    margin: 0 0 14px;
+    color: var(--navy);
+  }
+  .pgnum{
+    position:absolute; bottom:12px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--ink-soft);
+  }
+  .pgnum.l{ left:20px; } .pgnum.r{ right:20px; } .pgnum.m{ left:50%; transform:translateX(-50%); }
+
+  /* ---------- COVER ---------- */
+  .cover-inner{
+    height:100%; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; padding: 30px 24px;
+    color: var(--paper); position:relative;
+  }
+  .cover-inner .eyebrow{ color: var(--gold-soft); }
+  .cover-inner h1{
+    font-family:'Fraunces', serif; font-weight:700;
+    font-size: clamp(26px, 6.4vw, 40px);
+    margin: 6px 0 4px; letter-spacing:.3px; line-height:1.12;
+  }
+  .cover-inner .role{
+    font-family:'JetBrains Mono', monospace;
+    color: var(--gold-soft); font-size: 12.5px; letter-spacing: 1.5px;
+    text-transform:uppercase; margin: 0 0 18px;
+  }
+  .cover-inner .tagline{
+    max-width: 340px; color: #C9D2E3; font-size: 13.5px; line-height:1.65;
+    margin: 0 0 24px;
+  }
+  .cover-actions{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  .cover-rule{ width:36px; height:1px; background:var(--gold-soft); opacity:.6; margin: 16px 0; }
+  .monogram{
+    width:56px; height:56px; border-radius:50%;
+    border: 1px solid var(--gold-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; color: var(--gold-soft); font-size:18px;
+    margin-bottom: 16px;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    font-family:'Inter', sans-serif; font-weight:600; font-size: 12.5px;
+    padding: 9px 18px; border-radius: 999px; cursor:pointer;
+    border: 1px solid transparent; transition: transform .15s ease, opacity .15s ease, background .15s ease;
+    letter-spacing:.2px; white-space:nowrap;
+  }
+  .btn:hover{ transform: translateY(-1px); }
+  .btn:active{ transform: translateY(0); }
+  .btn-gold{ background: var(--gold); color: var(--navy); }
+  .btn-gold:hover{ background: var(--gold-soft); }
+  .btn-outline{ background: transparent; color: var(--paper); border-color: rgba(250,246,238,0.45); }
+  .btn-outline:hover{ border-color: var(--paper); }
+  .btn-navy{ background: var(--navy); color: var(--paper); }
+  .btn-navy:hover{ background: var(--navy-2); }
+  .btn-ghost{ background: transparent; color: var(--slate); border-color: var(--slate); }
+
+  /* ---------- PROFILE (notebook-page style) ---------- */
+  .notebook-pad{
+    padding-left: 52px !important;
+    background-image: repeating-linear-gradient(
+      to bottom, transparent 0 30px, rgba(58,90,120,0.07) 30px 31px
+    );
+    background-position: 0 64px;
+  }
+  .notebook-rings{
+    position:absolute; left:12px; top:18px; bottom:18px; width:20px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    z-index:3; pointer-events:none;
+  }
+  .notebook-rings .ring{
+    width:16px; height:16px; border-radius:50%;
+    border: 3px solid #B9BCC2; background: transparent;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.15);
+  }
+  .photo-wrap{ position:relative; width:96px; margin: 4px auto 14px; }
+  .washi{
+    position:absolute; top:-9px; left:50%; transform: translateX(-50%) rotate(-4deg);
+    width:54px; height:20px; background: rgba(201,151,77,0.35);
+    border: 1px solid rgba(201,151,77,0.5);
+  }
+  .profile-photo{
+    width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--paper); box-shadow: 0 0 0 2px var(--gold);
+    display:block; margin: 0 auto; position:relative; z-index:1;
+  }
+  .profile-name{ text-align:center; font-family:'Fraunces', serif; font-weight:600; font-size:19px; color: var(--navy); margin: 0 0 5px; }
+  .msc-badge{
+    display:flex; align-items:center; gap:6px; justify-content:center;
+    margin: 0 auto 12px; width:max-content; max-width:100%;
+    padding: 5px 12px; border-radius: 999px;
+    border: 1px solid var(--gold); background: rgba(201,151,77,0.08);
+    font-family:'JetBrains Mono', monospace; font-size: 10.5px; color: var(--navy);
+    letter-spacing:.3px;
+  }
+  .msc-badge b{ color: var(--gold); }
+  .profile-role{ text-align:center; font-size:12px; color: var(--slate); margin:0 0 14px; }
+  .icon-row{ display:flex; gap:10px; justify-content:center; margin-bottom:16px; }
+  .icon-chip{
+    width: 32px; height:32px; border-radius:50%; background: var(--navy); color: var(--paper);
+    display:flex; align-items:center; justify-content:center; font-size:13px; text-decoration:none;
+  }
+  .bio{ font-size: 13px; line-height:1.65; color: var(--ink); text-align:center; margin: 0 0 18px; }
+  .profile-actions{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .handwritten-note{
+    margin-top: 20px; text-align:center; transform: rotate(-1.2deg);
+  }
+  .handwritten-note span{
+    font-family:'Caveat', cursive; font-weight:600; font-size: 21px;
+    color: var(--slate); line-height:1.3; display:inline-block;
+  }
+  .handwritten-note .pin{
+    width:8px; height:8px; border-radius:50%; background: var(--gold);
+    margin: 6px auto 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  /* ---------- MSc / DIPLOMA SPOTLIGHT ---------- */
+  .diploma{
+    height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding: 10px 8px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,151,77,0.10), transparent 55%);
+  }
+  .diploma-frame{
+    border: 1px solid var(--gold); border-radius: 14px; padding: 26px 22px 24px;
+    position:relative; width:100%;
+  }
+  .diploma-frame::before{
+    content:""; position:absolute; inset:6px; border: 1px solid rgba(201,151,77,0.4); border-radius: 10px;
+    pointer-events:none;
+  }
+  .diploma-seal{
+    width: 54px; height:54px; margin: 0 auto 12px; color: var(--gold);
+  }
+  .diploma-eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--slate); margin-bottom:8px;
+  }
+  .diploma-degree{
+    font-family:'Fraunces', serif; font-weight:700; font-size:24px; color:var(--navy); margin: 0 0 4px;
+  }
+  .diploma-field{
+    font-size: 13px; color: var(--gold); font-weight:600; letter-spacing:.3px; margin: 0 0 14px;
+  }
+  .diploma-uni{ font-size:12.5px; color:var(--ink); font-style:italic; margin: 0 0 2px; }
+  .diploma-dates{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink-soft); margin:0 0 16px; }
+  .diploma-thesis{
+    background: var(--paper-2); border: 1px solid var(--rule); border-radius:10px;
+    padding: 12px 14px; font-size:11.5px; color:var(--ink); line-height:1.55; text-align:left; margin: 0 0 16px;
+  }
+  .diploma-thesis b{ color:var(--navy); display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:1px; margin-bottom:5px; }
+  .diploma-focus{ display:flex; flex-wrap:wrap; gap:7px; justify-content:center; }
+  .diploma-focus .tech-tag{ font-size:10.5px; }
+
+  /* ---------- TIMELINE (education / experience) ---------- */
+  .timeline{ position:relative; padding-left: 22px; }
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:4px; bottom:4px; width:2px; background: var(--rule);
+  }
+  .t-item{ position:relative; margin-bottom: 20px; }
+  .t-item:last-child{ margin-bottom:0; }
+  .t-item::before{
+    content:""; position:absolute; left:-22px; top:3px; width:11px; height:11px; border-radius:3px;
+    background: var(--slate);
+  }
+  .t-date{ font-family:'JetBrains Mono', monospace; font-size:11px; color: var(--gold); font-weight:500; }
+  .t-role{ font-weight:700; font-size: 14px; color: var(--navy); margin: 3px 0 2px; }
+  .t-org{ font-size:12px; color: var(--ink-soft); font-style:italic; margin:0 0 5px; }
+  .t-desc{ font-size:12px; line-height:1.55; color:var(--ink); }
+  .timeline-note{
+    margin-top: 20px; padding: 14px 16px; border-radius:10px; background: var(--paper-2);
+    border: 1px solid var(--rule); font-size:11.5px; color:var(--ink-soft); line-height:1.6;
+  }
+  .timeline-note b{ color:var(--navy); }
+
+  /* ---------- GRID CARDS ---------- */
+  .card-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .card{
+    border: 1px solid var(--rule); border-radius: 10px; padding: 13px 13px 15px;
+    background: var(--paper-2);
+  }
+  .card .cico{
+    width:28px;height:28px;border-radius:8px;background:var(--navy);color:var(--gold-soft);
+    display:flex;align-items:center;justify-content:center;font-size:12px;margin-bottom:8px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .card h4{ margin: 0 0 4px; font-size: 12.5px; color: var(--navy); }
+  .card p{ margin:0; font-size: 11px; color: var(--ink-soft); line-height:1.5; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-group{ margin-bottom: 18px; }
+  .skill-group:last-child{ margin-bottom:0; }
+  .skill-label{ font-size:11px; font-weight:700; color: var(--slate); text-transform:uppercase; letter-spacing:1px; margin-bottom:9px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    display:flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--rule);
+    border-radius: 8px; padding: 6px 10px; font-size:11.5px; color:var(--ink);
+  }
+  .chip .sq{
+    width:18px;height:18px;border-radius:4px;background:var(--slate);color:#fff;font-size:9px;
+    display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-hero{ border:1px solid var(--rule); border-radius:10px; overflow:hidden; }
+  .proj-hero .ph-top{ background: var(--navy); color:var(--paper); padding:8px 12px; font-family:'JetBrains Mono',monospace; font-size:10px; display:flex; gap:6px; }
+  .proj-hero .ph-body{ padding: 14px 16px 18px; }
+  .proj-hero h4{ margin:6px 0 6px; color:var(--navy); font-size:15px; }
+  .tech-row{ display:flex; flex-wrap:wrap; gap:6px; margin: 10px 0 12px; }
+  .tech-tag{ font-family:'JetBrains Mono',monospace; font-size:10px; background:var(--paper-2); border:1px solid var(--rule); padding:3px 8px; border-radius:6px; color:var(--slate); }
+  .proj-desc{ font-size:12px;color:var(--ink-soft);line-height:1.65;margin:0 0 14px; }
+  .proj-list-item{ border-bottom:1px solid var(--rule); padding: 13px 0; }
+  .proj-list-item:first-child{ padding-top:0; }
+  .proj-list-item:last-child{ border-bottom:none; padding-bottom:0; }
+  .proj-list-item h4{ margin:0 0 4px; font-size:13px; color:var(--navy); }
+  .proj-list-item p{ margin:0; font-size:11.5px; color:var(--ink-soft); line-height:1.55; }
+
+  /* ---------- CONTACT FORM (static) ---------- */
+  .field{ margin-bottom: 13px; }
+  .field label{ display:block; font-size:10.5px; font-weight:700; color:var(--slate); margin-bottom:5px; text-transform:uppercase; letter-spacing:.5px; }
+  .field input, .field textarea{
+    width:100%; border:1px solid var(--rule); border-radius:8px; padding: 9px 11px; font-family:'Inter',sans-serif;
+    font-size:12.5px; color:var(--ink); background:#fff;
+  }
+  .field textarea{ resize:none; height: 62px; }
+
+  /* ---------- GET IN TOUCH ---------- */
+  .gi-photo{ width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid var(--gold); display:block; margin:0 auto 12px; }
+  .gi-email{ text-align:center; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--navy); margin-bottom:4px; }
+  .gi-avail{ text-align:center; font-size:11.5px; color:var(--ink-soft); margin-bottom:14px; }
+  .gi-meta{ margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:14px 10px; }
+  .gi-meta-row .k{ font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--slate); font-weight:700; margin-bottom:3px;}
+  .gi-meta-row .v{ font-size:12px; color:var(--ink); line-height:1.4; }
+
+  .otw-wrap{ text-align:center; padding: 0 6px; }
+  .otw-star{ width:42px;height:42px;border-radius:50%; border:1px solid var(--slate); display:flex;align-items:center;justify-content:center; color:var(--slate); margin: 0 auto 14px; font-size:17px; }
+  .otw-wrap h3{ font-family:'Fraunces',serif; font-size:18px; color:var(--navy); margin:0 0 8px; }
+  .otw-wrap p{ font-size:12px; color:var(--ink-soft); max-width:260px; margin:0 auto 18px; line-height:1.6; }
+
+  /* =========================================================
+     DESKTOP BOOK
+     ========================================================= */
+  .desktop-view{ display:flex; flex-direction:column; align-items:center; gap:20px; }
+  .book-wrap{ perspective: 2400px; width: min(90vw, 860px); }
+  .book{
+    position: relative; width: 100%;
+    height: clamp(400px, 66vw, 560px);
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+  }
+  .book.closed{ transform: translateX(-25%); }
+  .book.closed-end{ transform: translateX(25%); }
+  .spine-shadow{
+    position:absolute; left:50%; top:-2%; width:24px; height:104%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, rgba(0,0,0,0.26), rgba(0,0,0,0.07) 40%, rgba(0,0,0,0.07) 60%, rgba(0,0,0,0.26));
+    filter: blur(6px); z-index: 5; pointer-events:none; transition: opacity .3s ease;
+  }
+  .book.closed .spine-shadow{ opacity:0; }
+  .leaf{
+    position:absolute; top:0; bottom:0; left:50%; width:50%;
+    transform-style: preserve-3d; transform-origin: left center;
+    transition: transform 0.9s cubic-bezier(.45,.05,.2,1);
+  }
+  .leaf.is-flipped{ transform: rotateY(-180deg); }
+  .face{
+    position:absolute; inset:0; background: var(--paper);
+    backface-visibility: hidden; overflow:hidden;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.04) inset;
+    border-radius: 3px 10px 10px 3px;
+  }
+  .face.back{ transform: rotateY(180deg); border-radius: 10px 3px 3px 10px; }
+  .face.cover-face, .face.backcover-face{
+    background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 55%, #0d1526 100%);
+    border-radius: 10px;
+  }
+  .controls{ display:flex; align-items:center; gap:16px; }
+  .nav-btn{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; color: var(--paper);
+    background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18);
+    padding: 8px 16px; border-radius: 999px; cursor:pointer; letter-spacing:.5px;
+  }
+  .nav-btn:disabled{ opacity:.3; cursor:default; }
+  .nav-btn:not(:disabled):hover{ background: rgba(255,255,255,0.12); }
+  .dots{ display:flex; gap:7px; }
+  .dot{ width:7px; height:7px; border-radius:50%; background: rgba(255,255,255,0.25); cursor:pointer; transition: background .2s; border:none; padding:0; }
+  .dot.active{ background: var(--gold); }
+
+  /* =========================================================
+     MOBILE SINGLE-PAGE BOOK (real page-flip, spine at left edge)
+     ========================================================= */
+  .mobile-view{ display:none; flex-direction:column; align-items:center; gap:18px; width:100%; }
+  .mcard-wrap{
+    perspective: 1800px; width: min(92vw, 420px);
+    height: min(72vh, 560px);
+    position:relative;
+  }
+  .mleaf{
+    position:absolute; inset:0;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 0.75s cubic-bezier(.45,.05,.2,1);
+  }
+  .mleaf.is-flipped{ transform: rotateY(-178deg); }
+  .mface{
+    position:absolute; inset:0;
+    background: var(--paper);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    overflow:hidden;
+    backface-visibility: hidden;
+  }
+  .mface.mcard-cover{
+    background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 55%, #0d1526 100%);
+  }
+  .mleaf::after{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:22px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.18), rgba(0,0,0,0));
+    border-radius: 14px 0 0 14px;
+    pointer-events:none;
+  }
+  .m-progress{
+    font-family:'JetBrains Mono', monospace; font-size:11px; color: var(--gold-soft);
+    letter-spacing:1px; opacity:.85;
+  }
+
+  @media (max-width: 720px){
+    .desktop-view{ display:none; }
+    .mobile-view{ display:flex; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<div class="stage">
+  <div class="stage-label">// tap · flip · explore</div>
+
+  <!-- ============ DESKTOP BOOK ============ -->
+  <div class="desktop-view">
+    <div class="book-wrap">
+      <div class="book" id="book">
+        <div class="spine-shadow"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="nav-btn" id="prevBtn">‹ Previous</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="nextBtn">Next ›</button>
+    </div>
+  </div>
+
+  <!-- ============ MOBILE SINGLE PAGE (book flip) ============ -->
+  <div class="mobile-view">
+    <div class="mcard-wrap" id="mcardWrap"></div>
+    <div class="controls">
+      <button class="nav-btn" id="mPrevBtn">‹ Prev</button>
+      <div class="m-progress" id="mProgress">1 / 14</div>
+      <button class="nav-btn" id="mNextBtn">Next ›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PHOTO = "data:image/jpeg;base64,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";
+
+// ---------- PAGE CONTENT ----------
+const pages = {
+  cover: `
+    <div class="cover-inner">
+      <div class="eyebrow">// Portfolio · 2026</div>
+      <h1>Ali Kadhim Jawad</h1>
+      <div class="role">Computer Engineer &amp; AI Engineer</div>
+      <div class="cover-rule"></div>
+      <p class="tagline">Turning data and ideas into working systems — deep learning models, backend platforms, and the automation in between.</p>
+      <div class="cover-actions">
+        <button class="btn btn-gold" onclick="goTo('latestproject')">View Projects</button>
+        <button class="btn btn-outline" onclick="goTo('contact')">Contact Me</button>
+      </div>
+    </div>`,
+
+  profile: `
+    <div class="notebook-rings">
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <span class="ring"></span>
+    </div>
+    <div class="eyebrow">01 — Profile</div>
+    <div class="photo-wrap">
+      <div class="washi"></div>
+      <img class="profile-photo" src="${PHOTO}" alt="Ali Kadhim Jawad">
+    </div>
+    <div class="profile-name">Ali Kadhim Jawad</div>
+    <div class="msc-badge">🎓 <b>MSc</b>&nbsp;— Artificial Intelligence Engineering</div>
+    <div class="profile-role">Computer Engineer · 9 yrs experience</div>
+    <div class="icon-row">
+      <a class="icon-chip" href="mailto:alijawad9372@gmail.com" title="Email">✉</a>
+      <a class="icon-chip" href="tel:+9647723163281" title="Phone">☎</a>
+      <span class="icon-chip" title="Baghdad, Iraq">📍</span>
+    </div>
+    <p class="bio">Computer Engineer with 9 years across IT support and academic teaching, now focused on AI engineering — building deep learning models, database-driven systems, and practical automation for real teams.</p>
+    <div class="profile-actions">
+      <button class="btn btn-navy" onclick="goTo('latestproject')">View Projects</button>
+      <button class="btn btn-ghost" onclick="goTo('contact')">Contact</button>
+    </div>
+    <div class="handwritten-note">
+      <div class="pin"></div>
+      <span>"Focused on building things that actually ship — and hold up once they do."</span>
+    </div>`,
+
+  workexp: `
+    <div class="eyebrow">02 — Work Experience</div>
+    <h2 class="pg-title">Where I've worked</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">Oct 2022 — Oct 2023</div>
+        <div class="t-role">Dept. Rapporteur &amp; Teaching Assistant</div>
+        <div class="t-org">Medical Instrumentation Engineering Dept.</div>
+        <div class="t-desc">Taught Electronic Circuits, Digital Signal Processing, and Medical Electronic Systems; supported students in theory and practice.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">Sep 2018 — Oct 2023</div>
+        <div class="t-role">IT Support &amp; Computer Maintenance</div>
+        <div class="t-org">Al-Hadi College</div>
+        <div class="t-desc">Owned IT support, OS formatting, and system maintenance; ran the E-Learning unit and coordinated assessment exams.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">Sep 2015 — May 2018</div>
+        <div class="t-role">IT Support &amp; Maintenance</div>
+        <div class="t-org">Al-Emad Company for Contracting</div>
+        <div class="t-desc">Maintained electrical, electronic, and mechanical equipment alongside computer systems.</div>
+      </div>
+    </div>
+    <div class="timeline-note"><b>9 years</b> total experience spanning IT support, technical teaching, and hands-on system maintenance.</div>`,
+
+  education: `
+    <div class="eyebrow">03 — Education</div>
+    <h2 class="pg-title">Academic path</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">Sep 2023 — Jul 2025</div>
+        <div class="t-role">MSc, Artificial Intelligence Engineering</div>
+        <div class="t-org">Near East University, Cyprus</div>
+        <div class="t-desc">Thesis: Comparative Analysis of Deep Learning AI Models.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">Nov 2011 — Jun 2015</div>
+        <div class="t-role">BSc, Computer Engineering</div>
+        <div class="t-org">Al-Mamoun University, Iraq</div>
+        <div class="t-desc">Major: Electronics Technology. Thesis: Vehicle Control by Mobile using Bluetooth.</div>
+      </div>
+    </div>
+    <div class="timeline-note">Two degrees, one throughline: <b>hardware-aware engineering</b> that now extends into applied AI.</div>`,
+
+  mscspotlight: `
+    <div class="diploma">
+      <div class="diploma-frame">
+        <svg class="diploma-seal" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="32" cy="32" r="14.5" stroke="currentColor" stroke-width="1"/>
+          <path d="M32 21 L34.6 28.4 L42.4 28.4 L36.1 33 L38.4 40.4 L32 35.8 L25.6 40.4 L27.9 33 L21.6 28.4 L29.4 28.4 Z" fill="currentColor"/>
+        </svg>
+        <div class="diploma-eyebrow">04 — Master's Spotlight</div>
+        <div class="diploma-degree">MSc</div>
+        <div class="diploma-field">Artificial Intelligence Engineering</div>
+        <div class="diploma-uni">Near East University, Cyprus</div>
+        <div class="diploma-dates">Sep 2023 — Jul 2025</div>
+        <div class="diploma-thesis">
+          <b>Thesis</b>
+          Comparative Analysis of Deep Learning AI Models — evaluating architectures across accuracy, efficiency, and real-world deployment trade-offs.
+        </div>
+        <div class="diploma-focus">
+          <span class="tech-tag">Deep Learning</span>
+          <span class="tech-tag">Computer Vision</span>
+          <span class="tech-tag">Model Evaluation</span>
+          <span class="tech-tag">Applied AI Systems</span>
+        </div>
+      </div>
+    </div>`,
+
+  certifications: `
+    <div class="eyebrow">05 — Certifications</div>
+    <h2 class="pg-title">Courses &amp; Certificates</h2>
+    <div class="card-grid">
+      <div class="card"><div class="cico">DB</div><h4>MS SQL Server Specialization</h4><p>Database design, ERD, normalization, T-SQL querying.</p></div>
+      <div class="card"><div class="cico">UX</div><h4>UI/UX Design Specialization</h4><p>UX research, interaction design, UI principles.</p></div>
+      <div class="card"><div class="cico">✓</div><h4>ICDL — Base</h4><p>Computer essentials, Word, Excel, Internet &amp; email.</p></div>
+      <div class="card"><div class="cico">Py</div><h4>Intro to Python Programming</h4><p>Fundamentals, control structures, OOP.</p></div>
+      <div class="card"><div class="cico">Jv</div><h4>Android App Programming</h4><p>Java, Android UI, Play Store deployment.</p></div>
+      <div class="card"><div class="cico">AI</div><h4>AI Prompt Engineering</h4><p>Dubai Future Foundation — 1 Million Prompters.</p></div>
+    </div>`,
+
+  skills: `
+    <div class="eyebrow">06 — Skills</div>
+    <h2 class="pg-title">Toolbox</h2>
+    <div class="skill-group">
+      <div class="skill-label">Programming</div>
+      <div class="chip-row">
+        <span class="chip"><span class="sq">Py</span>Python</span>
+        <span class="chip"><span class="sq">C</span>C</span>
+        <span class="chip"><span class="sq">Jv</span>Java</span>
+        <span class="chip"><span class="sq">Ml</span>MATLAB</span>
+        <span class="chip"><span class="sq">Sq</span>SQL / T-SQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-label">AI / Machine Learning</div>
+      <div class="chip-row">
+        <span class="chip"><span class="sq">DL</span>Deep Learning</span>
+        <span class="chip"><span class="sq">CNN</span>CNN</span>
+        <span class="chip"><span class="sq">RN</span>ResNet50</span>
+        <span class="chip"><span class="sq">CV</span>OpenCV</span>
+        <span class="chip"><span class="sq">St</span>Streamlit</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-label">Databases &amp; Tools</div>
+      <div class="chip-row">
+        <span class="chip"><span class="sq">DB</span>MS SQL Server</span>
+        <span class="chip"><span class="sq">VS</span>Visual Studio</span>
+        <span class="chip"><span class="sq">An</span>Android Studio</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-label">Soft Skills</div>
+      <div class="chip-row">
+        <span class="chip"><span class="sq">Tm</span>Teamwork</span>
+        <span class="chip"><span class="sq">Tt</span>Teaching &amp; Training</span>
+        <span class="chip"><span class="sq">Mg</span>Time Management</span>
+      </div>
+    </div>`,
+
+  latestproject: `
+    <div class="eyebrow">07 — Latest Project</div>
+    <div class="proj-hero">
+      <div class="ph-top"><span>●</span><span>●</span><span>●</span></div>
+      <div class="ph-body">
+        <h4>Smart Agriculture System</h4>
+        <div class="tech-row">
+          <span class="tech-tag">CNN</span><span class="tech-tag">OpenCV</span><span class="tech-tag">Streamlit</span><span class="tech-tag">Transfer Learning</span>
+        </div>
+        <p class="proj-desc">
+          AI-powered crop monitoring: a CNN-based classifier detects plant disease from leaf images, improved with data augmentation and transfer learning, wrapped in an interactive Streamlit dashboard for real-time diagnosis and treatment guidance.
+        </p>
+        <div class="profile-actions" style="justify-content:flex-start;">
+          <button class="btn btn-navy" onclick="goTo('myprojects')">More Projects</button>
+        </div>
+      </div>
+    </div>`,
+
+  myprojects: `
+    <div class="eyebrow">08 — My Projects</div>
+    <h2 class="pg-title">Selected Work</h2>
+    <div class="proj-list-item">
+      <h4>Brain Tumor Classification</h4>
+      <p>CNN, VGG16, ResNet50, MobileNetV2 for medical image classification — OpenCV preprocessing, Streamlit diagnostic app.</p>
+    </div>
+    <div class="proj-list-item">
+      <h4>Custom Image Processing Tools</h4>
+      <p>Real-time filtering, object detection, and feature extraction with OpenCV and Streamlit interfaces.</p>
+    </div>
+    <div class="proj-list-item">
+      <h4>Vehicle Control by Mobile (Bluetooth)</h4>
+      <p>Bluetooth-based vehicle control system using mobile devices.</p>
+    </div>
+    <div class="proj-list-item">
+      <h4>E-Learning System — Al-Hadi College</h4>
+      <p>IT-based exam system for dental and nursing departments, coordinated with the Ministry of Private Education.</p>
+    </div>`,
+
+  featuredwork: `
+    <div class="eyebrow">09 — Featured Work</div>
+    <div class="proj-hero">
+      <div class="ph-top"><span>●</span><span>●</span><span>●</span></div>
+      <div class="ph-body">
+        <h4>Brain Tumor Classification</h4>
+        <div class="tech-row">
+          <span class="tech-tag">VGG16</span><span class="tech-tag">ResNet50</span><span class="tech-tag">MobileNetV2</span><span class="tech-tag">F1 / Precision / Recall</span>
+        </div>
+        <p class="proj-desc">
+          Deep learning models for medical image classification, evaluated on F1-score, precision, and recall, deployed as a web-based diagnostic app with Streamlit.
+        </p>
+        <div class="profile-actions" style="justify-content:flex-start;">
+          <button class="btn btn-navy" onclick="goTo('contact')">Contact Me</button>
+        </div>
+      </div>
+    </div>`,
+
+  contact: `
+    <div class="eyebrow">10 — Contact Me</div>
+    <h2 class="pg-title">Get In Touch</h2>
+    <form action="https://formspree.io/f/maqgvvov" method="POST" class="real-contact-form">
+      <div class="field"><label>Full Name</label><input type="text" name="name" placeholder="Your name" required></div>
+      <div class="field"><label>Email Address</label><input type="email" name="email" placeholder="you@email.com" required></div>
+      <div class="field"><label>Your Message</label><textarea name="message" placeholder="Tell me about your project…" required></textarea></div>
+      <button class="btn btn-navy" type="submit">Send Message</button>
+    </form>`,
+
+  getintouch: `
+    <div class="eyebrow">11 — Get In Touch</div>
+    <img class="gi-photo" src="${PHOTO}" alt="Ali Kadhim Jawad">
+    <div class="gi-email">alijawad9372@gmail.com</div>
+    <div class="gi-avail">Available for AI &amp; backend engineering roles</div>
+    <div class="icon-row">
+      <a class="icon-chip" href="mailto:alijawad9372@gmail.com">✉</a>
+      <a class="icon-chip" href="tel:+9647723163281">☎</a>
+    </div>
+    <div class="gi-meta">
+      <div class="gi-meta-row"><div class="k">Location</div><div class="v">Baghdad, Iraq</div></div>
+      <div class="gi-meta-row"><div class="k">Response</div><div class="v">Within 24 hours</div></div>
+      <div class="gi-meta-row"><div class="k">Focus</div><div class="v">AI Engineering</div></div>
+      <div class="gi-meta-row"><div class="k">Also</div><div class="v">Backend Systems</div></div>
+    </div>`,
+
+  opentowork: `
+    <div class="otw-wrap">
+      <div class="otw-star">★</div>
+      <h3>Open to Work</h3>
+      <p>Looking for your next AI feature, Django backend, or automation build? Let's build something reliable together.</p>
+      <button class="btn btn-gold" onclick="goTo('cover')">⟲ Flip Back to Cover</button>
+    </div>`,
+
+  backcover: `
+    <div class="cover-inner">
+      <div class="monogram">AKJ</div>
+      <div class="eyebrow">Thank you for reading</div>
+      <div style="font-family:'Fraunces',serif; font-size:14px; color:#C9D2E3; margin-top:4px;">Ali Kadhim Jawad — Computer Engineer &amp; AI Engineer</div>
+    </div>`
+};
+
+// pages that should be vertically centered (short content, avoids empty space)
+const centerPages = new Set(['latestproject','featuredwork','opentowork']);
+
+// ---------- SHARED ORDER / MAPPING ----------
+const flatOrder = ['cover','profile','workexp','education','mscspotlight','certifications','skills',
+                    'latestproject','myprojects','featuredwork','contact','getintouch','opentowork','backcover'];
+const keyToFlip = {
+  cover:0, profile:1, workexp:1, education:2, mscspotlight:2, certifications:3, skills:3,
+  latestproject:4, myprojects:4, featuredwork:5, contact:5, getintouch:6, opentowork:6, backcover:7
+};
+
+// ---------- DESKTOP: LEAVES ----------
+const leaves = [
+  { front: 'cover',         back: 'profile'        },
+  { front: 'workexp',       back: 'education'      },
+  { front: 'mscspotlight',  back: 'certifications' },
+  { front: 'skills',        back: 'latestproject'  },
+  { front: 'myprojects',    back: 'featuredwork'   },
+  { front: 'contact',       back: 'getintouch'     },
+  { front: 'opentowork',    back: 'backcover'      },
+];
+const MAX_FLIPS = leaves.length;
+let flipped = 0;
+
+const bookEl = document.getElementById('book');
+const dotsEl = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function padClass(key){
+  let cls = 'page-pad';
+  if(centerPages.has(key)) cls += ' center-pad';
+  if(key === 'profile') cls += ' notebook-pad';
+  return cls;
+}
+
+function pageInner(key, side, num){
+  if(!key) return '';
+  const isCover = key === 'cover' || key === 'backcover';
+  const numHTML = (!isCover && num) ? `<div class="pgnum ${side==='front'?'r':'l'}">${num}</div>` : '';
+  return `<div class="${padClass(key)}">${pages[key]}</div>${numHTML}`;
+}
+
+function buildBook(){
+  bookEl.querySelectorAll('.leaf').forEach(n => n.remove());
+  leaves.forEach((leaf, i) => {
+    const leafEl = document.createElement('div');
+    leafEl.className = 'leaf';
+    leafEl.dataset.index = i;
+    const frontNum = i*2 + 1;
+    const backNum = i*2 + 2;
+
+    const frontFace = document.createElement('div');
+    frontFace.className = 'face front ' + (leaf.front === 'cover' ? 'cover-face' : leaf.front === 'backcover' ? 'backcover-face' : '');
+    frontFace.innerHTML = pageInner(leaf.front, 'front', frontNum);
+
+    const backFace = document.createElement('div');
+    backFace.className = 'face back';
+    if(leaf.back){ backFace.innerHTML = pageInner(leaf.back, 'back', backNum); }
+
+    leafEl.appendChild(frontFace);
+    leafEl.appendChild(backFace);
+    bookEl.appendChild(leafEl);
+  });
+  renderDesktop();
+}
+
+function renderDesktop(){
+  const total = leaves.length;
+  leaves.forEach((leaf, i) => {
+    const el = bookEl.querySelector(`.leaf[data-index="${i}"]`);
+    const isFlipped = i < flipped;
+    el.classList.toggle('is-flipped', isFlipped);
+    el.style.zIndex = isFlipped ? (i + 1) : (total - i);
+  });
+  bookEl.classList.toggle('closed', flipped === 0);
+  bookEl.classList.toggle('closed-end', flipped === MAX_FLIPS);
+  prevBtn.disabled = flipped === 0;
+  nextBtn.disabled = flipped === MAX_FLIPS;
+
+  dotsEl.innerHTML = '';
+  for(let d = 0; d <= MAX_FLIPS; d++){
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (d === flipped ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to spread ' + (d+1));
+    dot.onclick = () => { flipped = d; renderDesktop(); };
+    dotsEl.appendChild(dot);
+  }
+}
+
+function nextDesktop(){ if(flipped < MAX_FLIPS){ flipped++; renderDesktop(); } }
+function prevDesktop(){ if(flipped > 0){ flipped--; renderDesktop(); } }
+
+prevBtn.addEventListener('click', prevDesktop);
+nextBtn.addEventListener('click', nextDesktop);
+
+// ---------- MOBILE: SINGLE-PAGE BOOK FLIP ----------
+let mIndex = 0;
+const mcardWrap = document.getElementById('mcardWrap');
+const mProgress = document.getElementById('mProgress');
+const mPrevBtn = document.getElementById('mPrevBtn');
+const mNextBtn = document.getElementById('mNextBtn');
+const MOBILE_MAX = flatOrder.length - 1;
+
+function buildMobileBook(){
+  mcardWrap.innerHTML = '';
+  flatOrder.forEach((key, i) => {
+    const isCover = key === 'cover' || key === 'backcover';
+    const leafEl = document.createElement('div');
+    leafEl.className = 'mleaf';
+    leafEl.dataset.index = i;
+
+    const face = document.createElement('div');
+    face.className = 'mface' + (isCover ? ' mcard-cover' : '');
+    const numHTML = (!isCover) ? `<div class="pgnum m">${i} / ${MOBILE_MAX}</div>` : '';
+    face.innerHTML = `<div class="${padClass(key)}" style="position:absolute;inset:0;padding:26px 24px 42px;overflow-y:auto;">${pages[key]}</div>${numHTML}`;
+
+    leafEl.appendChild(face);
+    mcardWrap.appendChild(leafEl);
+  });
+  renderMobile();
+}
+
+function renderMobile(){
+  const total = flatOrder.length;
+  flatOrder.forEach((key, i) => {
+    const el = mcardWrap.querySelector(`.mleaf[data-index="${i}"]`);
+    const isFlipped = i < mIndex;
+    el.classList.toggle('is-flipped', isFlipped);
+    el.style.zIndex = isFlipped ? (i + 1) : (total - i);
+  });
+  mProgress.textContent = (mIndex+1) + ' / ' + total;
+  mPrevBtn.disabled = mIndex === 0;
+  mNextBtn.disabled = mIndex === MOBILE_MAX;
+}
+
+function nextMobile(){ if(mIndex < MOBILE_MAX){ mIndex++; renderMobile(); } }
+function prevMobile(){ if(mIndex > 0){ mIndex--; renderMobile(); } }
+
+mPrevBtn.addEventListener('click', prevMobile);
+mNextBtn.addEventListener('click', nextMobile);
+
+// simple swipe support for mobile
+(function(){
+  let startX = null;
+  mcardWrap.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+  mcardWrap.addEventListener('touchend', e => {
+    if(startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if(Math.abs(dx) > 50){ dx < 0 ? nextMobile() : prevMobile(); }
+    startX = null;
+  }, {passive:true});
+})();
+
+// ---------- UNIFIED JUMP (used by in-page buttons) ----------
+function goTo(key){
+  flipped = keyToFlip[key];
+  mIndex = flatOrder.indexOf(key);
+  renderDesktop();
+  renderMobile();
+}
+
+// keyboard nav (desktop)
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'ArrowRight') nextDesktop();
+  if(e.key === 'ArrowLeft') prevDesktop();
+});
+
+// ---------- CONTACT FORM: submit via fetch, stay in the book ----------
+document.addEventListener('submit', function(e){
+  const form = e.target.closest('.real-contact-form');
+  if(!form) return;
+  e.preventDefault();
+  const btn = form.querySelector('button[type="submit"]');
+  const originalText = btn.textContent;
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+
+  fetch(form.action, {
+    method: 'POST',
+    body: new FormData(form),
+    headers: { 'Accept': 'application/json' }
+  }).then(res => {
+    if(res.ok){
+      form.innerHTML = '<p style="font-family:\'Fraunces\',serif;color:var(--navy);font-size:15px;text-align:center;padding:30px 0;">✓ Message sent — thank you! Ali will reply soon.</p>';
+    } else {
+      btn.textContent = originalText;
+      btn.disabled = false;
+      alert('Something went wrong — please email alijawad9372@gmail.com directly.');
+    }
+  }).catch(() => {
+    btn.textContent = originalText;
+    btn.disabled = false;
+    alert('Network error — please email alijawad9372@gmail.com directly.');
+  });
+});
+
+buildBook();
+buildMobileBook();
+</script>
+</body>
+</html>
